@@ -31,7 +31,7 @@ class AClangTransformer(Transformer):
             "int": "long long",
             "float": "double",
             "string": "std::string",
-            "str": "std::string"
+            "str": "std::string",
         }
         
         cpp_type = types.get(type_str, type_str)
@@ -204,16 +204,23 @@ class AClangTransformer(Transformer):
         # 単一代入
         if len(vars_) == len(exprs) == 1:
             var_name = vars_[0]
+            rhs = exprs[0]
             
             # 型注釈がある場合は指定された型で宣言する
             if var_name in typed_vars:
                 cpp_type = typed_vars[var_name]
                 self.declared_vars.add(var_name)
-                return f"{cpp_type} {var_name} = {exprs[0]};"
+                if rhs == "std::vector<long long>()":
+                    if not cpp_type.startswith("std::vector"):
+                        cpp_type = f"std::vector<{cpp_type}>"
+                    return f"{cpp_type} {var_name} = {{}};"
+                return f"{cpp_type} {var_name} = {rhs};"
 
             # 再代入や配列アクセスの場合、autoを付けない
             if var_name in self.declared_vars or "[" in var_name:
-                return f"{var_name} = {exprs[0]};"
+                if rhs == "std::vector<long long>()":
+                    rhs = "{}"
+                return f"{var_name} = {rhs};"
             # 変数宣言時は、autoを付ける
             else:
                 self.declared_vars.add(var_name)
