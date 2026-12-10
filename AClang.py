@@ -534,6 +534,11 @@ class AClangTransformer(Transformer):
             return "std::set<long long>()"
         return f"std::set{{{', '.join(elements)}}}"
 
+    def set_add(self, items):
+        target = items[0]
+        value = items[1]
+        return f"{target}.insert({value});"
+
 # パーサーを作成
 # 変換前の構文木から各命令の開始行を取得するため、Transformerは後から適用する。
 parser = Lark(grammar, parser="lalr", propagate_positions=True)

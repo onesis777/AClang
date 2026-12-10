@@ -150,6 +150,7 @@ expr_list : expression ("," expression)*
             | "set" "(" [expression ("," expression)*] ")" -> set_init
             | "len" "(" expression ")" -> len
             | primary "." "count" "(" expression ")" -> count
+            | primary "." "add" "(" expression ")" -> set_add
             | "(" expression ")"
             | vector_init
             | vector
