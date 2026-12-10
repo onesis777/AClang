@@ -2,3 +2,9 @@
 v = [1, 6, 56, 1729, 2100000]
 out 1 in v
 out 114514 in v
+
+s = set(1, 6, 56, 1729, 2100000, 1, 6)
+out 1 in s
+out 67 in s
+s.add(67)
+out 67 in s
