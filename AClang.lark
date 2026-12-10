@@ -18,6 +18,7 @@
      | dec_cmd
      | sort_cmd
      | append_cmd
+     | set_add
      | if_stmt
      | for_stmt
      | foreach_stmt
@@ -58,6 +59,7 @@ sort_cmd : "sort" primary  -> sort_asc
 
 // 左辺のあとに"<<"が来て右辺が続く
 append_cmd : var_name "<<" expression
+set_add : primary "." "add" "(" expression ")"
 
 var_list : var_item ("," var_item)*
 
@@ -131,7 +133,7 @@ expr_list : expression ("," expression)*
 ?atom       : STRING -> string
             | NUMBER -> number
             | CHAR -> char
-            | "inf" -> inf
+            | "INF" -> inf
             | "MOD998" -> mod998
             | "MOD107" -> mod107
             | "true" -> true_lit
@@ -150,7 +152,6 @@ expr_list : expression ("," expression)*
             | "set" "(" [expression ("," expression)*] ")" -> set_init
             | "len" "(" expression ")" -> len
             | primary "." "count" "(" expression ")" -> count
-            | primary "." "add" "(" expression ")" -> set_add
             | "(" expression ")"
             | vector_init
             | vector

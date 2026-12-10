@@ -21,6 +21,8 @@
 // 入出力の高速化
 struct Init { Init() { std::ios::sync_with_stdio(0); std::cin.tie(0); } }init;
 
+using namespace std::string_literals;
+
 long long INF = 2e18;
 long long MOD998 = 998244353;
 long long MOD107 = 1000000007;
@@ -158,12 +160,35 @@ bool _in(std::vector<T> vec, const U &target) {
     return false;
 }
 
+bool _in(const std::string& s, const std::string& target) {
+    return s.find(target) != std::string::npos;
+}
+
+bool _in(const std::string& s, char target) {
+    return s.find(target) != std::string::npos;
+}
+
+template <typename T, typename U>
+bool _in(const std::set<T>& s, const U &target) {
+    return s.contains(target);
+}
+
 int main(void) {
 #line 2 "AClang.ac"
-auto v = std::vector<long long>{1, 6, 56, 1729, 2100000};
+auto v = std::vector{1LL, 6LL, 56LL, 1729LL, 2100000LL};
 #line 3 "AClang.ac"
-std::cout << std::boolalpha << _in(v, 1) << "\n";
+std::cout << std::boolalpha << _in(v, 1LL) << "\n";
 #line 4 "AClang.ac"
-std::cout << std::boolalpha << _in(v, 114514) << "\n";
+std::cout << std::boolalpha << _in(v, 114514LL) << "\n";
+#line 6 "AClang.ac"
+auto s = std::set{1LL, 6LL, 56LL, 1729LL, 2100000LL, 1LL, 6LL};
+#line 7 "AClang.ac"
+std::cout << std::boolalpha << _in(s, 1LL) << "\n";
+#line 8 "AClang.ac"
+std::cout << std::boolalpha << _in(s, 67LL) << "\n";
+#line 9 "AClang.ac"
+s.insert(67LL);
+#line 10 "AClang.ac"
+std::cout << std::boolalpha << _in(s, 67LL) << "\n";
 return 0;
 }

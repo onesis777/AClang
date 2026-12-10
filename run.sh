@@ -11,7 +11,7 @@ if [ $? -ne 0 ]; then
 fi
 
 echo "C++をコンパイルしています."
-g++ -std=c++17 -O2 AClang.cpp -o a.out
+g++ -std=c++23 -O2 AClang.cpp -o a.out
 
 # C++のコンパイルが失敗した場合はここで終了
 if [ $? -ne 0 ]; then
