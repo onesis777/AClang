@@ -206,7 +206,7 @@ class AClangTransformer(Transformer):
             var_name = vars_[0]
             rhs = exprs[0]
             
-            # 型注釈がある場合は指定された型で宣言する
+            # 型注釈がある場合
             if var_name in typed_vars:
                 cpp_type = typed_vars[var_name]
                 self.declared_vars.add(var_name)
@@ -214,17 +214,22 @@ class AClangTransformer(Transformer):
                     if not cpp_type.startswith("std::vector"):
                         cpp_type = f"std::vector<{cpp_type}>"
                     return f"{cpp_type} {var_name} = {{}};"
+                if rhs == "std::set<long long>()":
+                    if not cpp_type.startswith("std::set"):
+                        cpp_type = f"std::set<{cpp_type}>"
+                    return f"{cpp_type} {var_name} = {{}};"
                 return f"{cpp_type} {var_name} = {rhs};"
 
-            # 再代入や配列アクセスの場合、autoを付けない
+            # 再代入や配列アクセスの場合
             if var_name in self.declared_vars or "[" in var_name:
-                if rhs == "std::vector<long long>()":
+                if rhs in ("std::vector<long long>()", "std::set<long long>()"):
                     rhs = "{}"
                 return f"{var_name} = {rhs};"
-            # 変数宣言時は、autoを付ける
+
+            # 変数宣言時
             else:
                 self.declared_vars.add(var_name)
-                return f"auto {var_name} = {exprs[0]};"
+                return f"auto {var_name} = {rhs};"
 
         # 複数代入
         var_str = ", ".join(vars_)
@@ -524,7 +529,10 @@ class AClangTransformer(Transformer):
         return f"_in({items[1]}, {items[0]})"
 
     def set_init(self, items):
-
+        elements = [str(x) for x in items if x is not None]
+        if elements == []:
+            return "std::set<long long>()"
+        return f"std::set{{{', '.join(elements)}}}"
 
 # パーサーを作成
 # 変換前の構文木から各命令の開始行を取得するため、Transformerは後から適用する。
