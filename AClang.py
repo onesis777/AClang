@@ -31,7 +31,7 @@ class AClangTransformer(Transformer):
             "int": "long long",
             "float": "double",
             "string": "std::string",
-            "str": "std::string",
+            "str": "std::string"
         }
         
         cpp_type = types.get(type_str, type_str)
