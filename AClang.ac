@@ -9,3 +9,4 @@ out 67 in s
 s.remove(67)
 out 67 in s
 out len(s)
+out s[0], s[-1]

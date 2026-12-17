@@ -699,6 +699,22 @@ decltype(auto) vector_access(const T& a, long long index) {
     return a[index];
 }
 
+// setのランダムアクセス用
+template <typename T>
+decltype(auto) vector_access(const std::set<T>& a, long long index) {
+    long long n = static_cast<long long>(a.size());
+    if (index < 0) index += n;
+    if (index < 0 || index >= n) {
+        throw std::out_of_range("index out of range");
+    } else if (index == 0) {
+        return *a.begin();
+    } else if (index == -1 || index == n - 1) {
+        return *a.rbegin();
+    } else {
+        return *std::next(a.begin(), index);
+    }
+}
+
 template <typename T>
 T slice(
     const T& a,
