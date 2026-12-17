@@ -539,6 +539,9 @@ class AClangTransformer(Transformer):
         value = items[1]
         return f"{target}.insert({value});"
 
+    def to_set(self, items):
+        return f"std::set({items[0]}.begin(), {items[0]}.end())"
+
 # パーサーを作成
 # 変換前の構文木から各命令の開始行を取得するため、Transformerは後から適用する。
 parser = Lark(grammar, parser="lalr", propagate_positions=True)

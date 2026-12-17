@@ -175,20 +175,16 @@ bool _in(const std::set<T>& s, const U &target) {
 
 int main(void) {
 #line 2 "AClang.ac"
-auto v = std::vector{1LL, 6LL, 56LL, 1729LL, 2100000LL};
-#line 3 "AClang.ac"
-std::cout << std::boolalpha << _in(v, 1LL) << "\n";
+auto v = std::vector{1LL, 6LL, 56LL, 1729LL, 2100000LL, 1LL, 6LL};
 #line 4 "AClang.ac"
-std::cout << std::boolalpha << _in(v, 114514LL) << "\n";
-#line 6 "AClang.ac"
-auto s = std::set{1LL, 6LL, 56LL, 1729LL, 2100000LL, 1LL, 6LL};
-#line 7 "AClang.ac"
+auto s = std::set(v.begin(), v.end());
+#line 5 "AClang.ac"
 std::cout << std::boolalpha << _in(s, 1LL) << "\n";
-#line 8 "AClang.ac"
+#line 6 "AClang.ac"
 std::cout << std::boolalpha << _in(s, 67LL) << "\n";
-#line 9 "AClang.ac"
+#line 7 "AClang.ac"
 s.insert(67LL);
-#line 10 "AClang.ac"
+#line 8 "AClang.ac"
 std::cout << std::boolalpha << _in(s, 67LL) << "\n";
 return 0;
 }

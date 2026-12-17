@@ -150,6 +150,7 @@ expr_list : expression ("," expression)*
             | "chmin" "(" expression "," expression ")" -> chmin
             | "chmax" "(" expression "," expression ")" -> chmax
             | "set" "(" [expression ("," expression)*] ")" -> set_init
+            | "to_set" "(" expression ")" -> to_set
             | "len" "(" expression ")" -> len
             | primary "." "count" "(" expression ")" -> count
             | "(" expression ")"
