@@ -19,6 +19,7 @@
      | sort_cmd
      | append_cmd
      | set_add
+     | set_remove
      | if_stmt
      | for_stmt
      | foreach_stmt
@@ -60,6 +61,7 @@ sort_cmd : "sort" primary  -> sort_asc
 // 左辺のあとに"<<"が来て右辺が続く
 append_cmd : var_name "<<" expression
 set_add : primary "." "add" "(" expression ")"
+set_remove : primary "." "remove" "(" expression ")"
 
 var_list : var_item ("," var_item)*
 

@@ -186,5 +186,11 @@ std::cout << std::boolalpha << _in(s, 67LL) << "\n";
 s.insert(67LL);
 #line 8 "AClang.ac"
 std::cout << std::boolalpha << _in(s, 67LL) << "\n";
+#line 9 "AClang.ac"
+s.erase(67LL);
+#line 10 "AClang.ac"
+std::cout << std::boolalpha << _in(s, 67LL) << "\n";
+#line 11 "AClang.ac"
+std::cout << std::boolalpha << static_cast<long long>(s.size()) << "\n";
 return 0;
 }

@@ -542,6 +542,11 @@ class AClangTransformer(Transformer):
     def to_set(self, items):
         return f"std::set({items[0]}.begin(), {items[0]}.end())"
 
+    def set_remove(self, items):
+        target = items[0]
+        value = items[1]
+        return f"{target}.erase({value});"
+
 # パーサーを作成
 # 変換前の構文木から各命令の開始行を取得するため、Transformerは後から適用する。
 parser = Lark(grammar, parser="lalr", propagate_positions=True)
