@@ -2,10 +2,6 @@
 
 競技プログラミングでの記述を簡潔にすることを目指して開発しているプログラミング言語です。AClangのコードをC++に変換して実行します。
 
-## スライド
-
-https://speakerdeck.com/onesis777/puroguramingu-gengo-tsuku-te-mita
-
 ## 基本構文
 
 ### コメント
