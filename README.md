@@ -209,17 +209,17 @@ s.remove(3)
 
 ## 制御構文
 
-### if / elif / else
+### if / else
 
 ~~~ac
 if n == 1
     out "one"
-elif n == 2
-    out "two"
 else
     out "other"
 end
 ~~~
+
+※ `elif` は文法ファイルでは定義されていますが、現在のC++変換処理に未修正の問題があるため、使用は避けてください。
 
 ### rep
 
@@ -290,9 +290,7 @@ out add(3, 5)
 | 書き方 | 動作 |
 |---|---|
 | `min(a)` | 配列 a の最小値 |
-| `min(x, y, ...)` | 複数の値の最小値 |
 | `max(a)` | 配列 a の最大値 |
-| `max(x, y, ...)` | 複数の値の最大値 |
 | `sum(a)` | 配列 a の合計 |
 | `len(a)` | 配列・文字列・set の要素数 |
 | `modpow(x, n, mod)` | x の n 乗を mod で割った余り |
