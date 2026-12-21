@@ -209,17 +209,19 @@ s.remove(3)
 
 ## 制御構文
 
-### if / else
+### if / elif / else
+
+条件に応じて分岐します。`elif` は複数指定できます。
 
 ~~~ac
 if n == 1
     out "one"
+elif n == 2
+    out "two"
 else
     out "other"
 end
 ~~~
-
-※ `elif` は文法ファイルでは定義されていますが、現在のC++変換処理に未修正の問題があるため、使用は避けてください。
 
 ### rep
 
