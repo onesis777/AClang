@@ -42,7 +42,7 @@ ok = true       // bool
 ~~~ac
 n: int = 10
 x: float = 1.5
-s: string = "Hello"
+s: str = "Hello"
 ~~~
 
 型注釈では、`int` は `long long`、`float` は `double`、`str`・`string` は `std::string` に変換されます。それ以外の型名は、指定した名前がC++の型名として使われます。
@@ -150,7 +150,8 @@ i--
 
 ~~~ac
 a = [1, 5, 3]
-empty = []
+empty = [] // std::vector<long long> empty;
+empty_bool: bool = [] // std::vector<bool> empty_bool;
 zeros = [0] * 5
 ~~~
 
