@@ -1,12 +1,2 @@
 // ここに AClang のコードを書く
-v = [1, 6, 56, 1729, 2100000, 1, 6]
-
-s = to_set(v)
-out 1 in s
-out 67 in s
-s.add(67)
-out 67 in s
-s.remove(67)
-out 67 in s
-out len(s)
-out s[0], s[-1]
+out min(1919, 810, -114514)

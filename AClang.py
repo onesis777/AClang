@@ -366,13 +366,13 @@ class AClangTransformer(Transformer):
         args = [str(x) for x in items if x is not None]
         if len(args) == 1:
             return f"min({args[0]})"
-        return f"min({{{', '.join(args)}}})"
+        return f"std::min({{{', '.join(args)}}})"
     
     def max(self, items):
         args = [str(x) for x in items if x is not None]
         if len(args) == 1:
             return f"max({args[0]})"
-        return f"max({{{', '.join(args)}}})"
+        return f"std::max({{{', '.join(args)}}})"
         
     def sum(self, items):
         args = [str(x) for x in items if x is not None]

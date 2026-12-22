@@ -191,24 +191,6 @@ bool _in(const std::set<T>& s, const U &target) {
 
 int main(void) {
 #line 2 "AClang.ac"
-auto v = std::vector{1LL, 6LL, 56LL, 1729LL, 2100000LL, 1LL, 6LL};
-#line 4 "AClang.ac"
-auto s = std::set(v.begin(), v.end());
-#line 5 "AClang.ac"
-std::cout << std::boolalpha << _in(s, 1LL) << "\n";
-#line 6 "AClang.ac"
-std::cout << std::boolalpha << _in(s, 67LL) << "\n";
-#line 7 "AClang.ac"
-s.insert(67LL);
-#line 8 "AClang.ac"
-std::cout << std::boolalpha << _in(s, 67LL) << "\n";
-#line 9 "AClang.ac"
-s.erase(67LL);
-#line 10 "AClang.ac"
-std::cout << std::boolalpha << _in(s, 67LL) << "\n";
-#line 11 "AClang.ac"
-std::cout << std::boolalpha << static_cast<long long>(s.size()) << "\n";
-#line 12 "AClang.ac"
-std::cout << std::boolalpha << vector_access(s, 0LL) << " " << vector_access(s, -1LL) << "\n";
+std::cout << std::boolalpha << std::min({1919LL, 810LL, -114514LL}) << "\n";
 return 0;
 }
